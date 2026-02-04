@@ -8,13 +8,9 @@ A modern mobile shopping application built with React Native (Expo) featuring pr
 
 ## 📹 Demo
 
-<!-- TODO: Replace these placeholders with actual screen recordings -->
+<video src="./assets/demo.mp4" controls width="300"></video>
 
-|                Home & Browse                |                  Cart & Checkout                  |
-| :-----------------------------------------: | :-----------------------------------------------: |
-| ![Home Screen](./assets/demo/home_demo.gif) | ![Checkout Flow](./assets/demo/checkout_demo.gif) |
-
-> **Note**: Screen recordings coming soon! The placeholders above will be replaced with actual demo videos.
+📥 **[Watch full demo on Google Drive](https://drive.google.com/file/d/1du7DhY6SPwZOjEtaqQLD8kPrfTcTcptz/view?usp=sharing)**
 
 ---
 
@@ -59,7 +55,7 @@ A modern mobile shopping application built with React Native (Expo) featuring pr
 1. **Clone the repository**
 
    ```bash
-   git clone <repository-url>
+   git clone https://github.com/TheSamadAzeez/nexus.git
    cd nexus
    ```
 
