@@ -9,6 +9,7 @@ A modern mobile shopping application built with React Native (Expo) featuring pr
 ## 📹 Demo
 
 <video src="./assets/demo.mp4" controls width="300"></video>
+![Demo](./assets/demo.mp4)
 
 📥 **[Watch full demo on Google Drive](https://drive.google.com/file/d/1du7DhY6SPwZOjEtaqQLD8kPrfTcTcptz/view?usp=sharing)**
 
