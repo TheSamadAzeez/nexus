@@ -1,3 +1,4 @@
+import { memo } from 'react';
 import { View, Text, TouchableOpacity, Dimensions } from 'react-native';
 import { Image } from 'expo-image';
 import { Link } from 'expo-router';
@@ -12,7 +13,7 @@ interface ProductCardProps {
   onAddToCart?: () => void;
 }
 
-export function ProductCard({ product, onAddToCart }: ProductCardProps) {
+export const ProductCard = memo(function ProductCard({ product, onAddToCart }: ProductCardProps) {
   return (
     <Link href={`/product/${product.id}`} asChild>
       <TouchableOpacity
@@ -61,4 +62,4 @@ export function ProductCard({ product, onAddToCart }: ProductCardProps) {
       </TouchableOpacity>
     </Link>
   );
-}
+});

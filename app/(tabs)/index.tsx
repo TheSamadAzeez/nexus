@@ -1,4 +1,4 @@
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useCallback } from 'react';
 import { View, FlatList, RefreshControl } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { useProducts, useCategories } from '@/hooks/useProducts';
@@ -17,6 +17,14 @@ export default function HomeScreen() {
   const { data: products, isLoading, isError, refetch, isRefetching } = useProducts();
   const { data: categories = [] } = useCategories();
   const addToCart = useCartStore((state) => state.addToCart);
+
+  // Memoized callback to prevent new function creation on each render
+  const handleAddToCart = useCallback(
+    (product: Parameters<typeof addToCart>[0]) => {
+      addToCart(product);
+    },
+    [addToCart]
+  );
 
   const filteredProducts = useMemo(() => {
     if (!products) return [];
@@ -38,6 +46,14 @@ export default function HomeScreen() {
 
     return filtered;
   }, [products, selectedCategory, searchQuery]);
+
+  // Memoized renderItem to prevent re-creating function on each render
+  const renderItem = useCallback(
+    ({ item }: { item: (typeof filteredProducts)[0] }) => (
+      <ProductCard product={item} onAddToCart={() => handleAddToCart(item)} />
+    ),
+    [handleAddToCart]
+  );
 
   if (isLoading) {
     return <LoadingSpinner fullScreen />;
@@ -67,18 +83,22 @@ export default function HomeScreen() {
             data={filteredProducts}
             keyExtractor={(item) => item.id.toString()}
             numColumns={2}
-            contentContainerStyle={{ paddingHorizontal: 16, paddingBottom: 16 }}
-            columnWrapperStyle={{ justifyContent: 'space-between' }}
+            contentContainerStyle={flatListStyles.contentContainer}
+            columnWrapperStyle={flatListStyles.columnWrapper}
             showsVerticalScrollIndicator={false}
             refreshControl={
               <RefreshControl refreshing={isRefetching} onRefresh={refetch} tintColor="#7c3aed" />
             }
-            renderItem={({ item }) => (
-              <ProductCard product={item} onAddToCart={() => addToCart(item)} />
-            )}
+            renderItem={renderItem}
           />
         )}
       </View>
     </SafeAreaView>
   );
 }
+
+// Extracted styles to prevent new object creation on each render
+const flatListStyles = {
+  contentContainer: { paddingHorizontal: 16, paddingBottom: 16 },
+  columnWrapper: { justifyContent: 'space-between' as const },
+};
