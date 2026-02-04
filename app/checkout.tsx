@@ -10,6 +10,7 @@ import {
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
+import { Ionicons } from '@expo/vector-icons';
 import { useCartStore } from '@/store/cartStore';
 import { useOrderStore } from '@/store/orderStore';
 import { Input } from '@/components/forms/Input';
@@ -145,10 +146,21 @@ export default function CheckoutScreen() {
       <KeyboardAvoidingView
         behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
         className="flex-1">
+        {/* Fixed Close Button */}
+        <TouchableOpacity
+          onPress={() => router.back()}
+          className="bg-surface-100 absolute right-4 top-4 z-10 h-10 w-10 items-center justify-center rounded-full"
+          activeOpacity={0.7}>
+          <Ionicons name="close" size={24} color="#374151" />
+        </TouchableOpacity>
+
         <ScrollView
           className="flex-1 px-4 py-4"
           showsVerticalScrollIndicator={false}
           keyboardShouldPersistTaps="handled">
+          {/* Top spacing for close button */}
+          <View className="h-12" />
+
           {/* Contact Information */}
           <View className="mb-6 rounded-2xl bg-white p-4">
             <Text className="text-surface-800 mb-4 text-lg font-semibold">Contact Information</Text>
