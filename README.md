@@ -8,10 +8,15 @@ A modern mobile shopping application built with React Native (Expo) featuring pr
 
 ## 📹 Demo
 
-<img src="./assets/demo.png" width="300" />
-![Demo](./assets/demo.gif)
+<p align="center">
+  <img src="./assets/demo.png" width="300" />
+</p>
 
-📥 **[Watch full demo on Google Drive](https://drive.google.com/file/d/1du7DhY6SPwZOjEtaqQLD8kPrfTcTcptz/view?usp=sharing)**
+<p align="center">
+  <a href="https://drive.google.com/file/d/1du7DhY6SPwZOjEtaqQLD8kPrfTcTcptz/view?usp=sharing">
+    <img src="https://img.shields.io/badge/▶️_Watch_Full_Demo-4285F4?style=for-the-badge&logo=googledrive&logoColor=white" alt="Watch Demo" />
+  </a>
+</p>
 
 ---
 
